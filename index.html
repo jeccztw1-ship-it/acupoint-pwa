@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>穴位APP統一介面 上半身經絡 20261224 修訂32</title><style>
+<title>穴位APP統一介面 上半身經絡 20261224 修訂34</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",sans-serif;background:#f3ead9;color:#2d231e}
 header{position:sticky;top:0;background:#fffaf0;padding:6px 8px;z-index:20;border-bottom:1px solid #d8c9a8}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0}button{padding:7px 10px;border-radius:8px;border:1px solid #b8a67e;background:#fff;min-height:38px;cursor:pointer}button.on{background:#178a6c;color:#fff;border-color:#178a6c}
@@ -17,7 +17,7 @@ label{font-size:13px;display:inline-flex;gap:4px;align-items:center}input[type=r
 #ev{padding:10px;font-size:14px;line-height:1.6;word-break:break-all}
 </style></head><body>
 <header><div class="row" id="mbar"></div><div class="row" id="vbar"></div>
-<div><b>修訂32・標籤自由拖左右・拖標籤不移穴點・大腸彎手男生LI1-20臉頸齊+側面正面20穴</b>・<span style="color:#c60">橘點 pending未定版</span>・<span id="st"></span>・<span id="status"></span><br>
+<div><b>修訂34・標籤自由拖左右・拖標籤不移穴點・大腸彎手男生LI1-20臉頸齊+側面正面20穴</b>・<span style="color:#c60">橘點 pending未定版</span>・<span id="st"></span>・<span id="status"></span><br>
 <button id="zin">放大</button><button id="zout">縮小</button><button id="zreset">全圖</button>
 <button id="calib" class="on">校準拖點／拖標籤</button><button id="undo">上一步</button><button id="labreset">標籤歸位</button><button id="clear">清除校準</button><button onclick="exp()">匯出JSON</button>
 <label><input type=checkbox id=all>全經絡同顯</label><label><input type=checkbox id=cr checked>寸尺輔助線</label>
@@ -50,9 +50,9 @@ lung:{label:'肺經半身',px:null,note:'px/寸 pending未量測,僅錨點與px�
 const IW=1752,IH=2336;
 let q=new URLSearchParams(location.search),mer=q.get('mer')||'li',cur=q.get('view')||'li-bent';
 if(!MER[mer])mer='li'; if(!VIEWS[cur])cur='li-bent';
-const DEFAULT_CAL={"lab:li-front:LI1": [40.1, 33.4], "lab:li-front:LI2": [64.5, 8.2], "lab:li-front:LI20": [70.7, -9], "lab:li-front:LI18": [-59.8, -23.8], "lab:li-front:LI15": [78.8, -11.7], "lab:li-front:LI16": [51, -26.5], "lab:li-front:LI14": [74.5, -4.6], "lab:li-front:LI13": [88.5, -17.3], "lab:li-one:LI6": [-110.8, 6.9], "lab:li-one:LI7": [-125.6, 23.3], "lab:li-one:LI9": [-88.6, -8], "lab:li-one:LI8": [88.5, 17.6], "lab:li-one:LI13": [90.8, -9.7], "lab:li-one:LI14": [67.1, -21.4]};let cal={};try{const _s=localStorage.getItem('app-unified-rev32')||localStorage.getItem('app-unified-rev31')||localStorage.getItem('app-unified-rev30')||localStorage.getItem('app-unified-rev29')||localStorage.getItem('app-unified-rev28');cal=_s?JSON.parse(_s):{...DEFAULT_CAL};if(!_s)localStorage.setItem('app-unified-rev32',JSON.stringify(cal))}catch(e){cal={...DEFAULT_CAL}}
+const DEFAULT_CAL={"lab:li-front:LI1": [40.1, 33.4], "lab:li-front:LI2": [64.5, 8.2], "lab:li-front:LI20": [70.7, -9], "lab:li-front:LI18": [-59.8, -23.8], "lab:li-front:LI15": [78.8, -11.7], "lab:li-front:LI16": [51, -26.5], "lab:li-front:LI14": [74.5, -4.6], "lab:li-front:LI13": [88.5, -17.3], "lab:li-one:LI6": [-110.8, 6.9], "lab:li-one:LI7": [-125.6, 23.3], "lab:li-one:LI9": [-88.6, -8], "lab:li-one:LI8": [88.5, 17.6], "lab:li-one:LI13": [90.8, -9.7], "lab:li-one:LI14": [67.1, -21.4]};let cal={};try{const _s=localStorage.getItem('app-unified-rev34')||localStorage.getItem('app-unified-rev33')||localStorage.getItem('app-unified-rev32')||localStorage.getItem('app-unified-rev31')||localStorage.getItem('app-unified-rev30')||localStorage.getItem('app-unified-rev29')||localStorage.getItem('app-unified-rev28');cal=_s?JSON.parse(_s):{...DEFAULT_CAL};if(!_s)localStorage.setItem('app-unified-rev34',JSON.stringify(cal))}catch(e){cal={...DEFAULT_CAL}}
 let undoStack=[],calib=true,sel=null;
-const saveCal=()=>{try{localStorage.setItem('app-unified-rev32',JSON.stringify(cal))}catch(e){}};
+const saveCal=()=>{try{localStorage.setItem('app-unified-rev34',JSON.stringify(cal))}catch(e){}};
 const labKey=(prefix,code)=>'lab:'+prefix+code;
 const labOff=(prefix,code)=>{let v=cal[labKey(prefix,code)];return Array.isArray(v)&&v.length===2&&isFinite(v[0])&&isFinite(v[1])?{dx:+v[0],dy:+v[1]}:null};
 function pushUndo(){undoStack.push(JSON.stringify(cal));if(undoStack.length>50)undoStack.shift();updUndo()}
@@ -233,7 +233,7 @@ function renderAll(fitIt=true){let base=cur==='li-one'?'side':cur==='li-front'?'
  let sp=pts().find(p=>p.code===(q.get('sel')||''))||pts()[0];if(sp)selectPt(sp,cur+':',cur,pts());
  engines.forEach(e=>e.updLayers());
 }
-function exp(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({pending:true,rev:32,engine:'rev19-view-transform+free-label-drag',labelOffsets:Object.fromEntries(Object.entries(cal).filter(([k])=>k.startsWith('lab:'))),data:DATA,cal},null,2)],{type:'application/json'}));a.download='acupoint-calib-rev31.json';a.click()}
+function exp(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({pending:true,rev:34,engine:'rev19-view-transform+free-label-drag',labelOffsets:Object.fromEntries(Object.entries(cal).filter(([k])=>k.startsWith('lab:'))),data:DATA,cal},null,2)],{type:'application/json'}));a.download='acupoint-calib-rev34.json';a.click()}
 document.getElementById('zin').onclick=()=>mainEngine.zoomAt(mainEngine.stage.clientWidth/2,mainEngine.stage.clientHeight/2,1.6);
 document.getElementById('zout').onclick=()=>mainEngine.zoomAt(mainEngine.stage.clientWidth/2,mainEngine.stage.clientHeight/2,1/1.6);
 document.getElementById('zreset').onclick=()=>{mainEngine.fit();mainEngine.layout()};
@@ -261,7 +261,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{mainEngine.fit();mainEngine
    st.dispatchEvent(new PointerEvent('pointermove',opts(labBefore.labX-90,labBefore.labY+36,98)));
    st.dispatchEvent(new PointerEvent('pointerup',opts(labBefore.labX-90,labBefore.labY+36,98)));
    const labAfter=window.__pointScreen(code);
-   const saved=JSON.parse(localStorage.getItem('app-unified-rev32')||'{}');
+   const saved=JSON.parse(localStorage.getItem('app-unified-rev34')||'{}');
    const labelDrag={pointUnchanged:Math.abs(labAfter.x-labBefore.x)<.2&&Math.abs(labAfter.y-labBefore.y)<.2,
     labelMoved:Math.abs((labAfter.labX-labAfter.dotX)-(labBefore.labX-labBefore.dotX))>40,
     savedOffset:!!saved['lab:'+mainEngine.prefix+code],before:[labBefore.dx,labBefore.dy],after:[labAfter.dx,labAfter.dy]};
